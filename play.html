@@ -111,7 +111,7 @@ body {
 
 		<script>(function(){var f=window.fetch.bind(window),N=2;window.fetch=function(u,o){var s=String(u&&u.url||u);if(!/index\.pck(\?|$)/.test(s))return f(u,o);var i=0,r=null;return Promise.resolve(new Response(new ReadableStream({pull:async function(c){for(;;){if(!r){if(i>=N){c.close();return}var p=await f(s.replace('index.pck','index.pck.'+(i++)),o);if(!p.ok){c.error(new Error('pck part '+(i-1)));return}r=p.body.getReader()}var x=await r.read();if(x.done){r=null;continue}c.enqueue(x.value);return}}}),{status:200,headers:{'Content-Type':'application/octet-stream'}}))}})();</script><script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 165035820, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const GODOT_CONFIG = {"args": [], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 165033308, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const GODOT_THREADS_ENABLED = false;
 GODOT_CONFIG.args = ["--", location.search === "?floor2" ? "floor2" : location.search === "?dungeon" ? "dungeon" : location.search === "?sandbox" ? "sandbox" : "title"];
 (function () { var c = document.getElementById('canvas'); c.width = 1920; c.height = 1080; })(); const engine = new Engine(GODOT_CONFIG);
